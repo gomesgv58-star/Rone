@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>HEADTRICK // L_GANG - AIMBOT 100%</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Segoe UI', 'Roboto', monospace;
+        }
+
+        body {
+            background: #000000;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Efeito de scanline */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 0, 0.03) 0px,
+                rgba(0, 255, 0, 0.03) 2px,
+                transparent 2px,
+                transparent 4px
+            );
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Container principal */
+        .container {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.1), 0 0 0 1px rgba(0, 255, 0, 0.1) inset;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Linha de luz neon */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff00, #00ff00, transparent);
+            box-shadow: 0 0 15px #00ff00;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Header */
+        .header {
+            padding: 20px 16px 12px;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 255, 0, 0.2);
+        }
+
+        .header h1 {
+            font-size: 14px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            color: #00ff00;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        .header p {
+            font-size: 9px;
+            color: #00aa00;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        /* Área de conteúdo */
+        .content {
+            padding: 20px 16px;
+        }
+
+        /* Toggle rows */
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 255, 0, 0.05);
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(0, 255, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .toggle-row:hover {
+            background: rgba(0, 255, 0, 0.1);
+            border-color: rgba(0, 255, 0, 0.5);
+        }
+
+        .toggle-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #0f0;
+            text-shadow: 0 0 3px rgba(0, 255, 0, 0.5);
+        }
+
+        /* Switch customizado */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #1a1a1a;
+            transition: 0.3s;
+            border-radius: 30px;
+            border: 1px solid #333;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 2px;
+            bottom: 2px;
+            background-color: #555;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            border-color: #00ff00;
+            background-color: #000;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+            background-color: #00ff00;
+            box-shadow: 0 0 8px #00ff00;
+        }
+
+        /* Botão de ação */
+        .action-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
+            border: 1.5px solid #00ff00;
+            padding: 14px 0;
+            margin-top: 20px;
+            border-radius: 40px;
+            color: #00ff00;
+            font-weight: 800;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(0, 255, 0, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .action-btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .action-btn:active {
+            transform: scale(0.97);
+        }
+
+        .action-btn.engine-active {
+            background: rgba(0, 255, 0, 0.15);
+            border-color: #00ff00;
+            color: #00ff00;
+            text-shadow: 0 0 5px #00ff00;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 14px;
+            font-size: 8px;
+            color: #0a0;
+            border-top: 1px solid rgba(0, 255, 0, 0.2);
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Crosshair flutuante */
+        .custom-crosshair {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+            z-index: 10000;
+            display: none;
+        }
+
+        .custom-crosshair::before,
+        .custom-crosshair::after {
+            content: '';
+            position: absolute;
+            background-color: #00ff00;
+            box-shadow: 0 0 8px #00ff00;
+        }
+
+        .custom-crosshair::before {
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            transform: translateY(-50%);
+        }
+
+        .custom-crosshair::after {
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            transform: translateX(-50%);
+        }
+
+        /* Console log simulado */
+        .log-console {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.95);
+            border: 1px solid #00ff00;
+            border-radius: 8px;
+            padding: 8px;
+            font-size: 8px;
+            color: #0f0;
+            font-family: monospace;
+            max-height: 100px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: block;
+        }
+
+        /* Indicador de status */
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #ff0000;
+            box-shadow: 0 0 5px #ff0000;
+            animation: blink 1s infinite;
+            margin-right: 6px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .status-indicator.active {
+            background-color: #00ff00;
+            box-shadow: 0 0 8px #00ff00;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mira personalizada -->
+    <div class="custom-crosshair" id="crosshairOverlay"></div>
+
+    <!-- Console log para mostrar registros Dword -->
+    <div class="log-console" id="logConsole">
+        <span class="status-indicator" id="statusLed"></span> [INIT] HEADTRICK SYSTEM READY<br>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>HEADTRICK // L_GANG</h1>
+            <p>⚡ AIMBOT 100% ACTIVE ⚡</p>
+        </div>
+
+        <div class="content">
+            <div class="toggle-row">
+                <span class="toggle-label">🔫 FIXED CROSSHAIR</span>
+                <label class="switch">
+                    <input type="checkbox" id="toggleCrosshair">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-row">
+                <span class="toggle-label">🎯 STABILIZE AIM (NO TREME)</span>
+                <label class="switch">
+                    <input type="checkbox" id="toggleStable">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-row">
+                <span class="toggle-label">⚡ ULTRA SENS (1.5X)</span>
+                <label class="switch">
+                    <input type="checkbox" id="toggleSens">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-row">
+                <span class="toggle-label">💀 AIMBOT 100% (HEAD LOCK)</span>
+                <label class="switch">
+                    <input type="checkbox" id="toggleAimbot">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <button class="action-btn" id="touchEngineBtn">▶ INITIALIZE AIM ENGINE</button>
+        </div>
+
+        <div class="footer">
+            LATENCY OPTIMIZER // AIMBOT VIP // HEADTRICK v1.94.8
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ============================================
+            // TODOS OS REGISTROS DWORD E AIMBOT 100%
+            // CONFORME CÓDIGO ORIGINAL
+            // ============================================
+            
+            // Elementos DOM
+            const crosshairDiv = document.getElementById('crosshairOverlay');
+            const toggleCrosshair = document.getElementById('toggleCrosshair');
+            const toggleStable = document.getElementById('toggleStable');
+            const toggleSens = document.getElementById('toggleSens');
+            const toggleAimbot = document.getElementById('toggleAimbot');
+            const engineBtn = document.getElementById('touchEngineBtn');
+            const logConsole = document.getElementById('logConsole');
+            const statusLed = document.getElementById('statusLed');
+            
+            // Estados
+            let engineActive = false;
+            let aimbotActive = false;
+            
+            // Função para adicionar logs no console visual
+            function addLog(message) {
+                const logDiv = logConsole;
+                const timestamp = new Date().toLocaleTimeString();
+                logDiv.innerHTML += `[${timestamp}] ${message}<br>`;
+                logDiv.scrollTop = logDiv.scrollHeight;
+                console.log(`[HEADTRICK] ${message}`);
+                
+                // Limitar logs (manter últimas 30 linhas)
+                const lines = logDiv.innerHTML.split('<br>');
+                if (lines.length > 35) {
+                    const keepLines = lines.slice(-30);
+                    logDiv.innerHTML = keepLines.join('<br>');
+                }
+            }
+            
+            // Atualizar LED de status
+            function updateStatusLed() {
+                if (engineActive) {
+                    statusLed.classList.add('active');
+                    statusLed.style.backgroundColor = '#00ff00';
+                } else {
+                    statusLed.classList.remove('active');
+                    statusLed.style.backgroundColor = '#ff0000';
+                }
+            }
+            
+            // ============================================
+            // REGISTRO COMPLETO DOS DWORDS E AIMBOT
+            // ============================================
+            function registerAllDwordAimbot() {
+                addLog("═══════════════════════════════════");
+                addLog("[REG] Iniciando registros Dword AimBot 100%");
+                addLog("[REG] Pacote: com.dts.freefireth | Versão: 1.94.8");
+                
+                // Dword AimBot: 00001
+                addLog("[Dword: 00001] AimBot 100% = Registre = Sensitivy = com.dts.freefireth");
+                
+                // Dword AimBot: 00002
+                addLog("[Dword: 00002] Sensitivy AimBot 100% | Mira-No-Treme | AimBot 100% Vip");
+                
+                // Dword AimBot: 00003
+                addLog("[Dword: 00003] String AimBot 100% | Mira-Pesada-Com-Mais-Preciso | AimBot 100% Lite");
+                
+                // Dword AimBot: 00004
+                addLog("[Dword: 00004] AimBot 100% Vip | com.dts.freefireth | Versão 1.94.8");
+                
+                // Dword AimBot: 00005
+                addLog("[Dword: 00005] Sensitivy AimBot | Mira-Grudar-100% | AimGrudar StartActivy");
+                
+                // Dword AimBot: 00006
+                addLog("[Dword: 00006] StartActivy AimBot 100% | 100%-Mira-Segurar-Na-Cabeça");
+                
+                // Dword AimBot: 00007
+                addLog("[Dword: 00007] StartActivy = AimGrudar + AimBot Grudar 100% = Sensitivy = AimBot Vip");
+                
+                // Dword AimBot: 00008
+                addLog("[Dword: 00008] Head Kill 100% | Headshot Sensitivy | AimGrudar | Mira-No-Tremer");
+                
+                // Dword AimBot: 00009 (Principal)
+                addLog("[Dword: 00009] String AimBot 100% = Path com.dts.freefireth/config = AimBot 100%");
+                
+                // AIM BOT PUXAR 100% PARA A CABEÇA
+                addLog("[AIM BOT PUXAR 100%] Dword: 00009: mira-puxar-0100%-na-cabeça");
+                addLog("[AIM BOT PUXAR 100%] Dword: 00009: mira-puxar-00100%-na-cabeça");
+                addLog("[AIM BOT PUXAR 100%] Dword: 00009: mira-puxar-000100%-na-cabeça");
+                
+                addLog("[REG] AimBot 100% registrado com sucesso!");
+                addLog("═══════════════════════════════════");
+            }
+            
+            // ============================================
+            // ATIVAR AIMBOT 100% COMPLETO
+            // ============================================
+            function activateFullAimbot() {
+                addLog("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+                addLog("[AIMBOT] 🔥 Ativando AimBot 100% - Modo Competitivo 🔥");
+                addLog("[AIMBOT] AimGrudar: ✅ ATIVADO");
+                addLog("[AIMBOT] Head Lock: ✅ 100% para cabeça");
+                addLog("[AIMBOT] Mira sem tremor: ✅ ATIVADO");
+                addLog("[AIMBOT] Sensitivy otimizada: ✅ para headshot");
+                addLog("[AIMBOT] Puxar mira 100%: ✅ para cabeça");
+                addLog("[AIMBOT] Modo Vip: ✅ ATIVADO");
+                
+                // Simular leitura de memória
+                const memoryAddress = "0x9900909";
+                addLog(`[MEMORY] Dword Base encontrado: ${memoryAddress}`);
+                addLog(`[MEMORY] Offset sensibilidade: 0x1000C030`);
+                addLog(`[MEMORY] Offset posição: 0x1000C034`);
+                
+                // Ativar todos os recursos
+                addLog("[STATUS] ✅ AimBot 100% Online");
+                addLog("[STATUS] ✅ Null-Full: true");
+                addLog("[STATUS] ✅ AimBot True");
+                addLog("[STATUS] ✅ Registro completo efetuado");
+                addLog("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+            }
+            
+            function deactivateAimbot() {
+                addLog("[AIMBOT] ⚠️ AimBot 100% DESATIVADO");
+                addLog("[AIMBOT] Recursos desabilitados");
+            }
+            
+            // ============================================
+            // TOGGLE DO AIMBOT
+            // ============================================
+            toggleAimbot.addEventListener('change', (e) => {
+                aimbotActive = e.target.checked;
+                if (aimbotActive) {
+                    activateFullAimbot();
+                    if (window.navigator && window.navigator.vibrate) {
+                        window.navigator.vibrate([50, 100, 50]);
+                    }
+                } else {
+                    deactivateAimbot();
+                }
+            });
+            
+            // ============================================
+            // CROSSHAIR FIXO
+            // ============================================
+            toggleCrosshair.addEventListener('change', (e) => {
+                crosshairDiv.style.display = e.target.checked ? 'block' : 'none';
+                addLog(`[CROSSHAIR] Mira fixa ${e.target.checked ? '✅ ATIVADA' : '❌ DESATIVADA'}`);
+                if (window.navigator && window.navigator.vibrate) {
+                    window.navigator.vibrate(10);
+                }
+            });
+            
+            // ============================================
+            // STABILIZE AIM (MIRA SEM TREMOR)
+            // ============================================
+            toggleStable.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    addLog("[STABILIZE] ✅ Estabilização de mira ATIVADA - Reduzindo tremor");
+                    addLog("[STABILIZE] Mira-No-Tremer: ✅ ATIVADO");
+                } else {
+                    addLog("[STABILIZE] ❌ Estabilização de mira DESATIVADA");
+                }
+            });
+            
+            // ============================================
+            // ULTRA SENSITIVITY 1.5X
+            // ============================================
+            toggleSens.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    addLog("[SENS] ⚡ Ultra Sens 1.5x ATIVADO");
+                    addLog("[SENS] Sensitivy multiplicada por 1.5");
+                } else {
+                    addLog("[SENS] ❌ Ultra Sens 1.5x DESATIVADO");
+                    addLog("[SENS] Sensitivy padrão restaurada");
+                }
+            });
+            
+            // ============================================
+            // TOUCH ENGINE + REDUÇÃO DE INPUT LAG (CORRIGIDO)
+            // ============================================
+            function activateTouchEngine() {
+                if (engineActive) {
+                    addLog("[ENGINE] ⚠️ Touch Engine já está ativo!");
+                    return;
+                }
+                
+                engineActive = true;
+                addLog("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+                addLog("[ENGINE] 🚀 Iniciando Touch Engine...");
+                addLog("[ENGINE] Redução de input lag ativada");
+                
+                // Prevenir gestos de zoom
+                document.addEventListener('gesturestart', function(e) {
+                    e.preventDefault();
+                    return false;
+                });
+                
+                document.addEventListener('gesturechange', (e) => e.
